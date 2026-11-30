@@ -6,7 +6,7 @@ async def tarefa(numero, tempo):
  
 async def main():
     tempos = [3, 5, 7]
-    tarefas = [asyncio.create_task(tarefa(i+1, tempos[i])) for i in range(3)]
+    tarefas = [asyncio.create_task(tarefa(i+1, tempos[i])) for i in range(3)] #asyncio.create_task para rodar as 3 tarefas ao mesmo tempo
  
     while any(not t.done() for t in tarefas):
         status = ['Finalizado' if t.done() else 'Em andamento' for t in tarefas]

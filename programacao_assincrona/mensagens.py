@@ -1,8 +1,7 @@
 import asyncio
 
 usuarios = [
-    {"nome": "Ana", "vip": True, "notificacoes_ativadas": True},
-    {"nome": "João", "vip": False, "notificacoes_ativadas": True},
+    {"nome": "Ana", "vip": True, "notificacoes_ativadas": True}, {"nome": "João", "vip": False, "notificacoes_ativadas": True},
     {"nome": "Carla", "vip": False, "notificacoes_ativadas": False},
 ]
 

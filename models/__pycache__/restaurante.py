@@ -1,3 +1,8 @@
+from avaliacao import avaliacao
+
+class Avalicao :
+    pass
+
 #apara alterar rapidamente use o atalho ctrl +f e seleciona a aba de baixo assim consegue alterar varios metodos com o mesmo nome de uma vez 
 class Restaurante:
     restaurantes = []
@@ -6,6 +11,7 @@ class Restaurante:
         self.nome = _nome.title()
         self.categoria = categoria
         self._ativo = False
+        self._avaliacao = []
         Restaurante.restaurantes.append(self)
     
     def __str__(self): #self significa o que está alocado 
@@ -21,9 +27,16 @@ class Restaurante:
     def ativo(self):
         return '☑' if self._ativo else '☒' 
 
-
     def alternar_status(self): #metodos para os objetos 
         self._ativo = not self._ativo
+
+    def receber_avaliacao(self, cliente, nota):
+        avaliacao = avaliacao (cliente,nota)
+        self._avaliacao.append(avaliacao)
+
+restaurante_mushu = Restaurante('Muschu', "Chinesa")
+restaurante_mushu.receber_avaliacao('Jiro', "2")
+restaurante_config = Restaurante('Config', "Lanchonete")
 
 restaurante_mushu = Restaurante('Muschu', "Chinesa")
 restaurante_mushu.alternar_status()

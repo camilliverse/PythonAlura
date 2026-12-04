@@ -28,27 +28,32 @@ class Restaurante:
         self._ativo = not self._ativo
 
     def receber_avaliacao(self, cliente, nota):
-        Avaliacao = Avaliacao(cliente,nota)
-        self._avaliacao.append(Avaliacao)
+        nova_avaliacao = Avaliacao(cliente, nota)
+        self._avaliacao.append(nova_avaliacao)
 
+    @property
     def media_avaliacao(self):
-        if not self._avaliacao: 
-            return 0 
-        soma_notas = sum(Avaliacao._nota for Avaliacao in self._avaliacao)
-        quantidade_notas = len(self._avaliacao)
-        media = round(soma_notas / quantidade_notas, 1)
-        return media
+            if not self._avaliacao:
+                return '-'
 
+            soma_notas = sum(avaliacao._nota for avaliacao in self._avaliacao)
+            quantidade_notas = len(self._avaliacao)
 
-
-
+            return round(soma_notas / quantidade_notas, 1)
 
 restaurante_mushu = Restaurante('Muschu', "Chinesa")
-restaurante_mushu.receber_avaliacao('Jiro', "2")
-restaurante_config = Restaurante('Config', "Lanchonete")
 
-restaurante_mushu = Restaurante('Muschu', "Chinesa")
+restaurante_mushu.receber_avaliacao('jiro', 2)
+restaurante_mushu.receber_avaliacao('eva', 5)
+restaurante_mushu.receber_avaliacao('musub', 4)
+restaurante_mushu.receber_avaliacao('hanabi', 3)
+
 restaurante_mushu.alternar_status()
+
 restaurante_config = Restaurante('Config', "Lanchonete")
+
+restaurante_config.receber_avaliacao('Maria', 5)
+restaurante_config.receber_avaliacao('Joao', 4)
+restaurante_config.receber_avaliacao('Ana', 5)
 
 Restaurante.listar_restaurantes()

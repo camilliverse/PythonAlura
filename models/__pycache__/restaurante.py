@@ -1,7 +1,4 @@
-from avaliacao import avaliacao
-
-class Avalicao :
-    pass
+from avaliacao import Avaliacao
 
 #apara alterar rapidamente use o atalho ctrl +f e seleciona a aba de baixo assim consegue alterar varios metodos com o mesmo nome de uma vez 
 class Restaurante:
@@ -31,8 +28,18 @@ class Restaurante:
         self._ativo = not self._ativo
 
     def receber_avaliacao(self, cliente, nota):
-        avaliacao = avaliacao (cliente,nota)
-        self._avaliacao.append(avaliacao)
+        Avaliacao = Avaliacao(cliente,nota)
+        self._avaliacao.append(Avaliacao)
+
+    def media_avaliacao(self):
+        if not self._avaliacao: 
+            return 0 
+        soma_notas = sum(Avaliacao._nota for Avaliacao in self._avaliacao)
+        quantidade_notas = len(self._avaliacao)
+        media = round(soma_notas / quantidade_notas, 1)
+        return media
+
+
 
 restaurante_mushu = Restaurante('Muschu', "Chinesa")
 restaurante_mushu.receber_avaliacao('Jiro', "2")

@@ -16,9 +16,9 @@ class Restaurante:
 
     @classmethod
     def listar_restaurantes(cls):
-        print(f'{'Nome do restaurante'.ljust(25)} | {'Categoria'.ljust(24)} | {'Status'}')
+        print(f'{'Nome do restaurante'.ljust(25)} | {'Categoria'.ljust(24)} |{'Avalição'.ljust(25)} | {'Status'}')
         for restaurante in cls.restaurantes:
-            print(f'{restaurante.nome.ljust(25)} |{restaurante.categoria.ljust(25)} | {restaurante.ativo}' )
+            print(f'{restaurante.nome.ljust(25)} |{restaurante.categoria.ljust(25)} | {str(restaurante.media_avaliacao).ljust(25)} | {restaurante.ativo}' )
 
     @property
     def ativo(self):
@@ -38,6 +38,8 @@ class Restaurante:
         quantidade_notas = len(self._avaliacao)
         media = round(soma_notas / quantidade_notas, 1)
         return media
+
+
 
 
 
